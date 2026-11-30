@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3145"/><stop offset="1" stop-color="#141826"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4B740"/><stop offset="1" stop-color="#E07A10"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- speed lines -->
+  <path d="M 150 420 L 330 420 M 110 512 L 300 512 M 150 604 L 330 604" stroke="#E8A020" stroke-width="34" stroke-linecap="round" opacity="0.9"/>
+  <!-- wheel -->
+  <circle cx="600" cy="512" r="250" fill="none" stroke="#FFFFFF" stroke-width="60"/>
+  <circle cx="600" cy="512" r="178" fill="none" stroke="url(#gold)" stroke-width="26"/>
+  <g stroke="#FFFFFF" stroke-width="22" stroke-linecap="round">
+    <path d="M 600 512 L 600 334"/><path d="M 600 512 L 754 601"/><path d="M 600 512 L 446 601"/>
+    <path d="M 600 512 L 754 423" opacity="0.5"/><path d="M 600 512 L 446 423" opacity="0.5"/><path d="M 600 512 L 600 690" opacity="0.5"/>
+  </g>
+  <circle cx="600" cy="512" r="48" fill="#E8A020"/>
+</svg>

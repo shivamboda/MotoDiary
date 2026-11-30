@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Generic modern-classic roadster in profile (round headlight, teardrop tank, flat bench seat,
+       gold upside-down forks, short upswept silencer). No badges, names or logos. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3145"/><stop offset="1" stop-color="#121624"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#E8A020" stop-opacity="0.20"/><stop offset="1" stop-color="#E8A020" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C04E"/><stop offset="1" stop-color="#D8840E"/></linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#EEF0F4"/><stop offset="1" stop-color="#C9CED8"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3C8D2"/><stop offset="1" stop-color="#7E8597"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset="1" stop-color="#A9AFBC"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#glow)"/>
+  <ellipse cx="516" cy="806" rx="400" ry="14" fill="#000" opacity="0.4"/>
+
+  <g transform="translate(-6 0)">
+    <!-- ===== wheels: dark tyres with a light rim ===== -->
+    <g>
+      <circle cx="242" cy="660" r="140" fill="#0A0D15"/>
+      <circle cx="242" cy="660" r="140" fill="none" stroke="#4A5168" stroke-width="6"/>
+      <circle cx="242" cy="660" r="100" fill="none" stroke="#C9CED8" stroke-width="12"/>
+      <circle cx="800" cy="660" r="140" fill="#0A0D15"/>
+      <circle cx="800" cy="660" r="140" fill="none" stroke="#4A5168" stroke-width="6"/>
+      <circle cx="800" cy="660" r="100" fill="none" stroke="#C9CED8" stroke-width="12"/>
+      <!-- cast 5-spoke wheels -->
+      <g stroke="#8E95A6" stroke-width="12" stroke-linecap="round">
+        <path d="M242 660 L242 566 M242 660 L331 631 M242 660 L297 736 M242 660 L187 736 M242 660 L153 631"/>
+        <path d="M800 660 L800 566 M800 660 L889 631 M800 660 L855 736 M800 660 L745 736 M800 660 L711 631"/>
+      </g>
+      <circle cx="800" cy="660" r="58" fill="none" stroke="#B9BFCB" stroke-width="12"/>
+      <circle cx="242" cy="660" r="22" fill="#D4D8E0"/>
+      <circle cx="800" cy="660" r="22" fill="#D4D8E0"/>
+    </g>
+
+    <!-- ===== chassis & engine ===== -->
+    <!-- swingarm -->
+    <path d="M242 660 L476 604" stroke="url(#metal)" stroke-width="30" stroke-linecap="round"/>
+    <!-- crankcase -->
+    <path d="M452 530 L622 530 L652 580 L648 652 L604 690 L496 690 L456 648 Z" fill="url(#metal)"/>
+    <!-- upright finned cylinder -->
+    <path d="M498 452 L612 452 L626 536 L486 536 Z" fill="#A3A9B7"/>
+    <g stroke="#1B2030" stroke-width="7" stroke-linecap="round" opacity="0.55">
+      <path d="M494 470 L615 470 M491 490 L618 490 M489 510 L621 510"/>
+    </g>
+    <!-- radiator -->
+    <path d="M636 446 L682 452 L686 600 L648 606 Z" fill="#3A4158"/>
+    <path d="M646 462 L676 466 M647 486 L677 490 M647 510 L678 514 M648 534 L679 538 M648 558 L680 562" stroke="#5B6275" stroke-width="5"/>
+    <!-- exhaust header wrapping under the engine -->
+    <path d="M626 520 C 690 560, 690 700, 560 706 L 450 690" fill="none" stroke="url(#chrome)" stroke-width="22" stroke-linecap="round"/>
+    <!-- short upswept silencer -->
+    <path d="M462 690 L 330 626" stroke="url(#chrome)" stroke-width="48" stroke-linecap="round"/>
+    <path d="M336 629 L 318 620" stroke="#2B3145" stroke-width="34" stroke-linecap="round"/>
+
+    <!-- ===== bodywork ===== -->
+    <!-- rear hugger -->
+    <path d="M150 578 A 140 140 0 0 1 330 548" fill="none" stroke="#1B2030" stroke-width="14" stroke-linecap="round"/>
+    <!-- side panel -->
+    <path d="M364 452 L476 452 L464 548 L386 548 Z" fill="url(#paint)"/>
+    <!-- rear subframe + plate hanger -->
+    <path d="M300 446 L 430 560 M262 450 L 236 520" stroke="url(#metal)" stroke-width="16" stroke-linecap="round"/>
+    <rect x="206" y="512" width="56" height="34" rx="6" fill="#3A4158"/>
+    <!-- tail unit + light -->
+    <path d="M216 420 L 320 426 L 318 456 L 232 454 C 214 452, 206 432, 216 420 Z" fill="url(#paint)"/>
+    <rect x="196" y="426" width="26" height="18" rx="6" fill="#E8A020"/>
+    <!-- flat bench seat -->
+    <path d="M236 404 C 280 394, 350 396, 420 400 L 492 404 C 506 405, 508 428, 494 432 L 320 436 L 244 432 C 226 430, 222 410, 236 404 Z" fill="#232838"/>
+    <path d="M246 406 C 290 398, 360 400, 486 406" fill="none" stroke="#3D4459" stroke-width="5" stroke-linecap="round"/>
+    <!-- teardrop fuel tank with knee recess -->
+    <path d="M470 420 C 486 372, 570 340, 660 352 C 700 357, 716 386, 700 420 C 670 466, 584 480, 512 474 C 482 472, 462 446, 470 420 Z" fill="url(#paint)"/>
+    <path d="M540 456 C 586 436, 640 432, 684 438" fill="none" stroke="#B9BFCB" stroke-width="8" stroke-linecap="round"/>
+    <path d="M520 382 C 560 362, 610 354, 654 360" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- ===== front end ===== -->
+    <!-- gold upside-down forks: fat upper tubes, slimmer lower legs -->
+    <path d="M690 356 L 800 660" stroke="url(#gold)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M690 356 L 744 506" stroke="url(#gold)" stroke-width="40" stroke-linecap="round"/>
+    <path d="M676 352 L 716 360" stroke="#C9CED8" stroke-width="16" stroke-linecap="round"/>
+    <!-- front fender -->
+    <path d="M700 572 A 140 140 0 0 1 900 586" fill="none" stroke="url(#paint)" stroke-width="20" stroke-linecap="round"/>
+    <!-- handlebar, mirror -->
+    <path d="M684 346 C 668 318, 630 306, 594 310" stroke="#C9CED8" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M628 310 L 612 254" stroke="#C9CED8" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="609" cy="240" r="22" fill="#C9CED8"/>
+    <!-- round headlight -->
+    <circle cx="752" cy="392" r="52" fill="url(#paint)"/>
+    <path d="M786 352 A 52 52 0 0 1 786 432" fill="none" stroke="#F6C04E" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="752" cy="392" r="14" fill="#C9CED8"/>
+  </g>
+</svg>

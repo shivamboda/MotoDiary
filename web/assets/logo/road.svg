@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3145"/><stop offset="1" stop-color="#141826"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E07A10"/><stop offset="1" stop-color="#F4B740"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- winding road forming an S, from bottom-left to the pin at top-right -->
+  <path id="r" d="M 250 860 L 560 860 C 800 860, 800 560, 560 540 L 460 532 C 220 512, 220 270, 460 260 L 640 254" fill="none" stroke="url(#gold)" stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 250 860 L 560 860 C 800 860, 800 560, 560 540 L 460 532 C 220 512, 220 270, 460 260 L 640 254" fill="none" stroke="#1A1F2E" stroke-width="14" stroke-linecap="round" stroke-dasharray="40 38"/>
+  <!-- destination pin -->
+  <path d="M 770 120 c -66 0 -112 48 -112 108 c 0 80 112 176 112 176 s 112 -96 112 -176 c 0 -60 -46 -108 -112 -108 z" fill="#FFFFFF"/>
+  <circle cx="770" cy="228" r="40" fill="#E8A020"/>
+</svg>

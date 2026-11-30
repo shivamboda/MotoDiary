@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Motorcycle silhouette - sportbike profile -->
+    <!-- Rear wheel -->
+    <path
+        android:fillColor="#3A3A3A"
+        android:pathData="M30,85 a15,15 0 1,1 30,0 a15,15 0 1,1 -30,0"
+        android:strokeWidth="0" />
+    <path
+        android:fillColor="#F8F8F6"
+        android:pathData="M37,85 a8,8 0 1,1 16,0 a8,8 0 1,1 -16,0" />
+
+    <!-- Front wheel -->
+    <path
+        android:fillColor="#3A3A3A"
+        android:pathData="M72,85 a15,15 0 1,1 30,0 a15,15 0 1,1 -30,0" />
+    <path
+        android:fillColor="#F8F8F6"
+        android:pathData="M79,85 a8,8 0 1,1 16,0 a8,8 0 1,1 -16,0" />
+
+    <!-- Frame & body -->
+    <path
+        android:fillColor="#3A3A3A"
+        android:pathData="M45,85 L42,65 L48,50 L65,42 L80,40 L90,45 L95,55 L87,70 L87,85"
+        android:strokeWidth="0" />
+
+    <!-- Tank -->
+    <path
+        android:fillColor="#C9A84C"
+        android:pathData="M50,52 Q55,38 68,40 Q78,41 82,45 L78,52 Q65,48 55,50 Z" />
+
+    <!-- Seat -->
+    <path
+        android:fillColor="#3A3A3A"
+        android:pathData="M42,55 Q44,48 50,50 L55,50 Q52,55 48,58 Z" />
+
+    <!-- Handlebar -->
+    <path
+        android:fillColor="#3A3A3A"
+        android:pathData="M83,38 L90,32 L93,33 L88,40 Z" />
+
+    <!-- Headlight -->
+    <path
+        android:fillColor="#C9A84C"
+        android:pathData="M92,43 Q96,40 96,45 Q94,48 92,46 Z" />
+
+    <!-- Exhaust -->
+    <path
+        android:fillColor="#6B6B68"
+        android:pathData="M42,72 L35,78 Q32,80 30,78 L28,75 Q30,72 34,72 Z" />
+
+    <!-- Fork -->
+    <path
+        android:fillColor="#C9A84C"
+        android:pathData="M87,50 L88,75 L90,75 L89,50 Z"
+        android:strokeWidth="0" />
+
+</vector>

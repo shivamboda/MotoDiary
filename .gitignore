@@ -1,0 +1,50 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# ---- SpeedTrack ----
+# Local-only folders
+/SpeedTrack-original/
+web/android/jdk/
+web/android/jdk21/
+.kotlin/
+
+# Build output (rebuild with the commands in BUILD_INSTRUCTIONS.md)
+*.apk
+*.aab
+build/
+web/dist/
+# OCR engine + language data, copied from node_modules by web/scripts/copy-ocr-assets.cjs
+web/public/tesseract/
+
+# Personal test data (real receipt photos stay on this PC)
+web/tests/fixtures/
+
+# Signing keys and secrets: never commit
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Local tool settings
+.claude/settings.local.json
+# Downloaded JDK archives (too big for GitHub; see BUILD_INSTRUCTIONS.md)
+web/android/jdk*.zip
+# Old Triumph-branded artwork (local backup only)
+web/assets/legacy-speed400/
+
+# Local AI-assistant config
+.claude/

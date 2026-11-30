@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3145"/><stop offset="1" stop-color="#141826"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F4B740"/><stop offset="1" stop-color="#E07A10"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- 240° gauge arc, open at the bottom -->
+  <path d="M 287 737 A 318 318 0 1 1 737 737" fill="none" stroke="#3A4158" stroke-width="64" stroke-linecap="round"/>
+  <path d="M 287 737 A 318 318 0 0 1 512 194" fill="none" stroke="url(#gold)" stroke-width="64" stroke-linecap="round"/>
+  <path d="M 512 194 A 318 318 0 0 1 787 353" fill="none" stroke="url(#gold)" stroke-width="64" stroke-linecap="round"/>
+  <!-- needle -->
+  <path d="M 512 512 L 742 326" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="512" cy="512" r="58" fill="#FFFFFF"/>
+  <circle cx="512" cy="512" r="24" fill="#E8A020"/>
+  <!-- road below the gauge -->
+  <path d="M 432 860 L 470 700 M 592 860 L 554 700" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 512 852 L 512 818 M 512 778 L 512 752 M 512 722 L 512 706" stroke="#E8A020" stroke-width="14" stroke-linecap="round"/>
+</svg>

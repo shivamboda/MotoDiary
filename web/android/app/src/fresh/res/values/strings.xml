@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Overrides for the "fresh" test build only (see build.gradle). -->
+<resources>
+    <string name="app_name">Speed Track Test</string>
+    <string name="title_activity_main">Speed Track Test</string>
+</resources>

@@ -12,7 +12,13 @@
 ## Building the APK
 Always refer to [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
 
-Quick build command from the `web` folder (then copy the test build with `assembleFresh` → `MotoDiary-Test.apk` if needed):
+Quick build command from the `web` folder. `MotoDiary.apk` is the **signed release** build (the one to share); `MotoDiary-Test.apk` is the separate empty test copy:
 ```powershell
-npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleDebug; Copy-Item app\build\outputs\apk\debug\app-debug.apk -Destination ..\..\MotoDiary.apk -Force; (Get-Item ..\..\MotoDiary.apk).LastWriteTime = Get-Date; cd ..
+npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleRelease assembleFresh; Copy-Item app\build\outputs\apk\release\app-release.apk -Destination ..\..\MotoDiary.apk -Force; Copy-Item app\build\outputs\apk\fresh\app-fresh.apk -Destination ..\..\MotoDiary-Test.apk -Force; cd ..
 ```
+
+## Release signing
+- Release builds are signed with the owner's key, configured in `web/android/keystore.properties` (git-ignored; template in `keystore.properties.example`). The `.jks` key lives outside the repo.
+- Never commit, print, read back or share `keystore.properties` or the `.jks` file. Never create or choose the key password: the owner does that.
+- If `keystore.properties` is missing, `assembleRelease` gives `app-release-unsigned.apk` (no `app-release.apk`). Don't substitute a debug build for `MotoDiary.apk`.
+- Release and debug builds have different signatures, so one can't install over the other. Users must back up, uninstall, install, then restore.

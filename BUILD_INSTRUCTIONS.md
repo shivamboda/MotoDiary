@@ -239,12 +239,19 @@ For this repository (`MotoDiary`), the setup is (paths relative to the repo fold
 - **Active Web Directory:** `web`
 - **Native Android Directory:** `web\android`
 - **Bundled JDK Path:** `web\android\jdk21\jdk-21.0.2+13` (local only, not in git)
-- **Output Target:** `MotoDiary.apk` in the repo folder (test copy: `MotoDiary-Test.apk`, built with `assembleFresh`)
+- **Output Target:** `MotoDiary.apk` in the repo folder, the signed release build to share (test copy: `MotoDiary-Test.apk`, built with `assembleFresh`)
+- **Release signing:** `web\android\keystore.properties` (git-ignored; copy `keystore.properties.example`) points at the key, which is kept outside the repo. `app/build.gradle` signs release builds only when that file exists. Without it you get `app-release-unsigned.apk`.
 
 ### Copy-Paste Build Command for Moto Diary (run from `web`):
 ```powershell
-npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleDebug; Copy-Item app\build\outputs\apk\debug\app-debug.apk -Destination ..\..\MotoDiary.apk -Force; (Get-Item ..\..\MotoDiary.apk).LastWriteTime = Get-Date; cd ..
+npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleRelease assembleFresh; Copy-Item app\build\outputs\apk\release\app-release.apk -Destination ..\..\MotoDiary.apk -Force; Copy-Item app\build\outputs\apk\fresh\app-fresh.apk -Destination ..\..\MotoDiary-Test.apk -Force; cd ..
 ```
+
+### Checking the signature
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\build-tools\<version>\apksigner.bat" verify --print-certs ..\MotoDiary.apk
+```
+The certificate should read `CN=Moto Diary`, not `Android Debug`.
 
 ---
 

@@ -27,6 +27,9 @@ Reminders, such as chain lube and the monthly key switch, are scheduled on your 
 ## Backups
 When you tap **Back up now**, the app creates a backup file and hands it to Android's share menu. You decide where that file goes, for example Google Drive, email or your phone's storage. Once you save or share it, that service's own privacy policy applies to the file. Moto Diary never receives a copy.
 
+## Keeping and deleting your data
+Your data stays on your phone until you delete it. You can delete any entry or photo inside the app, and uninstalling the app deletes everything. Backup files you saved elsewhere are yours to delete.
+
 ## Data shared with others
 None. The app does not share any information with the developer or with anyone else.
 

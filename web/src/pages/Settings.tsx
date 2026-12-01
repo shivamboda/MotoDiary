@@ -9,6 +9,7 @@ import { BackupRows } from '../components/BackupRows';
 import { PageHeader } from '../components/PageHeader';
 import { Switch } from '../components/Switch';
 import { SheetModal } from '../components/SheetModal';
+import { PrivacyPolicy } from '../components/PrivacyPolicy';
 import { CurrencyFormatter } from '../utils/currencyFormatter';
 import { notify, askNumber } from '../utils/feedback';
 import {
@@ -30,6 +31,7 @@ function GroupTitle({ children }: { children: string }) {
 export function Settings({ themePref, setThemePref }: { themePref: ThemePref; setThemePref: (t: ThemePref) => void }) {
   const bike = useBike();
   const [editingBike, setEditingBike] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const [lube, setLube] = useState(getChainLubeInfo());
   const [lubeOn, setLubeOn] = useState(isChainLubeEnabled());
   const [lubeOpen, setLubeOpen] = useState(false); // chain lube details folded by default
@@ -282,7 +284,19 @@ export function Settings({ themePref, setThemePref }: { themePref: ThemePref; se
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '320px', margin: '12px auto 0', lineHeight: 1.5 }}>
             Fuel, rides, service and costs for your motorcycle. No account, no ads. Everything stays on your phone.
           </p>
+          <button
+            type="button"
+            onClick={() => setShowPrivacy(true)}
+            style={{ marginTop: '14px', background: 'none', border: 'none', color: 'var(--gold-accent)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', padding: '8px' }}
+          >
+            Privacy policy
+          </button>
         </section>
+        {showPrivacy && (
+          <SheetModal title="Privacy policy" onClose={() => setShowPrivacy(false)}>
+            <PrivacyPolicy />
+          </SheetModal>
+        )}
       </div>
     </div>
   );

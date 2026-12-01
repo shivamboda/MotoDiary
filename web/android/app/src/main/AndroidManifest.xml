@@ -38,6 +38,8 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Camera for photographing receipts. Photos and files are picked with the system picker, which needs no storage permission. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Camera is optional, so Play still offers the app on devices without one. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Removed for Google Play: reminders use normal (inexact) alarms, and the system photo picker replaces storage access.
          tools:node="remove" also strips these if a plugin tries to add them. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />

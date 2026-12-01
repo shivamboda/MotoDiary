@@ -7,12 +7,12 @@ $ErrorActionPreference = 'Stop'
 $keyDir   = Join-Path $env:USERPROFILE 'motodiary-keys'
 $keyFile  = Join-Path $keyDir 'motodiary-upload.jks'
 $alias    = 'motodiary'
-$props    = Join-Path $PSScriptRoot 'keystore.properties'
+$props    = Join-Path $keyDir 'keystore.properties'   # kept next to the key, outside the repo
 $keytool  = Join-Path $PSScriptRoot 'jdk21\jdk-21.0.2+13\bin\keytool.exe'
 
 if (Test-Path $keyFile) {
     Write-Host "A key already exists at $keyFile. Not overwriting it." -ForegroundColor Yellow
-    Write-Host "If you made it earlier, just put its password into keystore.properties."
+    Write-Host "Move or rename it first if you really want a new key."
     exit 1
 }
 if (-not (Test-Path $keytool)) { $keytool = 'keytool' }

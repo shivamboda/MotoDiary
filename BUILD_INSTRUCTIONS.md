@@ -240,7 +240,7 @@ For this repository (`MotoDiary`), the setup is (paths relative to the repo fold
 - **Native Android Directory:** `web\android`
 - **Bundled JDK Path:** `web\android\jdk21\jdk-21.0.2+13` (local only, not in git)
 - **Output Target:** `MotoDiary.apk` in the repo folder, the signed release build to share (test copy: `MotoDiary-Test.apk`, built with `assembleFresh`)
-- **Release signing:** `web\android\keystore.properties` (git-ignored; copy `keystore.properties.example`) points at the key, which is kept outside the repo. `app/build.gradle` signs release builds only when that file exists. Without it you get `app-release-unsigned.apk`.
+- **Release signing:** the key and its settings live outside the repo in `%USERPROFILE%\motodiary-keys\` (`motodiary-upload.jks` + `keystore.properties`, format in `web\android\keystore.properties.example`). Create them once with `web\android\create-release-key.ps1`. `app/build.gradle` signs release builds only when that settings file exists. Without it you get `app-release-unsigned.apk`. Back up the `.jks` and its password: without them you can't ship updates.
 
 ### Copy-Paste Build Command for Moto Diary (run from `web`):
 ```powershell

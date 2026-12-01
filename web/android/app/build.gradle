@@ -1,8 +1,9 @@
 apply plugin: 'com.android.application'
 
-// Release signing: reads web/android/keystore.properties (never committed; see keystore.properties.example).
+// Release signing: reads <your user folder>/motodiary-keys/keystore.properties, next to the key and
+// outside the repo (see keystore.properties.example; create-release-key.ps1 writes it).
 // Without that file, release builds come out UNSIGNED. They never fall back to the debug key.
-def keystorePropsFile = rootProject.file('keystore.properties')
+def keystorePropsFile = new File(System.getProperty('user.home'), 'motodiary-keys/keystore.properties')
 def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }

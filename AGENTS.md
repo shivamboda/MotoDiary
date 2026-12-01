@@ -18,7 +18,7 @@ npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Locatio
 ```
 
 ## Release signing
-- Release builds are signed with the owner's key, configured in `web/android/keystore.properties` (git-ignored; template in `keystore.properties.example`). The `.jks` key lives outside the repo.
-- Never commit, print, read back or share `keystore.properties` or the `.jks` file. Never create or choose the key password: the owner does that.
+- Release builds are signed with the owner's key. The key and its settings file live **outside the repo** in `%USERPROFILE%\motodiary-keys\` (`motodiary-upload.jks` + `keystore.properties`; template in `web/android/keystore.properties.example`). `web/android/create-release-key.ps1` creates both from a password the owner types.
+- Never commit, print, open, read back or share `keystore.properties` or the `.jks` file, and never write to that folder yourself. Never create or choose the key password: the owner does that.
 - If `keystore.properties` is missing, `assembleRelease` gives `app-release-unsigned.apk` (no `app-release.apk`). Don't substitute a debug build for `MotoDiary.apk`.
 - Release and debug builds have different signatures, so one can't install over the other. Users must back up, uninstall, install, then restore.

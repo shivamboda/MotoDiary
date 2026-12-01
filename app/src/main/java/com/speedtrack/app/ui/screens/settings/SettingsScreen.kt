@@ -137,7 +137,7 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "SpeedTrack v1.0",
+                        text = "Moto Diary v1.0",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary,
                     )

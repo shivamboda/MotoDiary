@@ -121,7 +121,7 @@ function readLocalNumber(key: string): number | null {
   }
 }
 
-export class SpeedTrackDB extends Dexie {
+export class MotoDiaryDB extends Dexie {
   accessories!: Table<Accessory>;
   fuelLogs!: Table<FuelLog>;
   photos!: Table<Photo>;
@@ -130,7 +130,7 @@ export class SpeedTrackDB extends Dexie {
   bikes!: Table<Bike>;
 
   constructor() {
-    super('SpeedTrackDB');
+    super('SpeedTrackDB'); // storage name predates the Moto Diary rename; never change it (holds users' data)
     this.version(1).stores({
       accessories: '++id, category, date',
       fuelLogs: '++id, date',
@@ -163,4 +163,4 @@ export class SpeedTrackDB extends Dexie {
   }
 }
 
-export const db = new SpeedTrackDB();
+export const db = new MotoDiaryDB();

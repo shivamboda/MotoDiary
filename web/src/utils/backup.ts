@@ -2,7 +2,7 @@
 // rides, expenses, gallery photos and videos, reminders) plus the app's preferences.
 //
 // File format: JSON Lines, so huge galleries never have to be held in memory as one string.
-//   line 1      {"app":"SpeedTrack","kind":"backup","format":1,...header}
+//   line 1      {"app":"SpeedTrack" (ID kept from the old name),"kind":"backup","format":1,...header}
 //   lines 2..n  {"t":"<table>","r":{...row}}
 //   last line   {"end":true,"rows":<count>}   (lets restore reject truncated files)
 
@@ -176,7 +176,7 @@ async function* lines(file: Blob): AsyncGenerator<string> {
   if (buf.trim()) yield buf;
 }
 
-/** Pass 1: checks the file is a complete SpeedTrack backup without changing anything. */
+/** Pass 1: checks the file is a complete Moto Diary backup without changing anything. */
 export async function inspectBackup(file: Blob): Promise<BackupHeader> {
   let header: BackupHeader | null = null;
   let rows = 0;

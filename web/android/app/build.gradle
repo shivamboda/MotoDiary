@@ -21,7 +21,7 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
-        // Separate "Speed Track Test" copy for trying the app as a brand-new user.
+        // Separate "Moto Diary Test" copy for trying the app as a brand-new user.
         // Different app ID, so it installs alongside the real app and starts empty.
         // Build: gradlew assembleFresh  ->  app/build/outputs/apk/fresh/app-fresh.apk
         // Its own name and TEST-badged icon live in src/fresh/res.

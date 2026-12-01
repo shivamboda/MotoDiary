@@ -2,7 +2,7 @@
 
 A reusable, step-by-step handbook for turning any modern web application (React, Vite, Vue, Next.js static, Svelte, etc.) into an installable Android APK on Windows using **Capacitor**.
 
-You can use this guide as a blueprint for **SpeedTrack** or **any new application** you build in the future.
+You can use this guide as a blueprint for **Moto Diary** or **any new application** you build in the future.
 
 ---
 
@@ -14,7 +14,7 @@ You can use this guide as a blueprint for **SpeedTrack** or **any new applicatio
 5. [Automated One-Liner Build Commands](#5-automated-one-liner-build-commands)
 6. [Managing Native Plugins & Android Permissions](#6-managing-native-plugins--android-permissions)
 7. [Generating Release APKs & App Bundles (AAB)](#7-generating-release-apks--app-bundles-aab)
-8. [Quick Reference: SpeedTrack App Implementation](#8-quick-reference-speedtrack-app-implementation)
+8. [Quick Reference: Moto Diary App Implementation](#8-quick-reference-moto-diary-app-implementation)
 9. [Troubleshooting & Common Pitfalls](#9-troubleshooting--common-pitfalls)
 
 ---
@@ -232,18 +232,18 @@ apksigner sign --ks my-release-key.jks --out App-Signed.apk app\build\outputs\ap
 
 ---
 
-## 8. Quick Reference: SpeedTrack App Implementation
+## 8. Quick Reference: Moto Diary App Implementation
 
-For this specific repository (`SpeedTrack`), the setup is:
+For this repository (`MotoDiary`), the setup is (paths relative to the repo folder):
 
-- **Active Web Directory:** `f:\SpeedTrack\web`
-- **Native Android Directory:** `f:\SpeedTrack\web\android`
-- **Bundled JDK Path:** `f:\SpeedTrack\web\android\jdk21\jdk-21.0.2+13`
-- **Output Target:** `f:\SpeedTrack\SpeedTrack.apk`
+- **Active Web Directory:** `web`
+- **Native Android Directory:** `web\android`
+- **Bundled JDK Path:** `web\android\jdk21\jdk-21.0.2+13` (local only, not in git)
+- **Output Target:** `MotoDiary.apk` in the repo folder (test copy: `MotoDiary-Test.apk`, built with `assembleFresh`)
 
-### Copy-Paste Build Command for SpeedTrack:
+### Copy-Paste Build Command for Moto Diary (run from `web`):
 ```powershell
-npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleDebug; Copy-Item app\build\outputs\apk\debug\app-debug.apk -Destination ..\..\SpeedTrack.apk -Force; (Get-Item ..\..\SpeedTrack.apk).LastWriteTime = Get-Date; cd ..
+npm.cmd run build; npx.cmd cap sync; cd android; $env:JAVA_HOME = "$(Get-Location)\jdk21\jdk-21.0.2+13"; .\gradlew.bat assembleDebug; Copy-Item app\build\outputs\apk\debug\app-debug.apk -Destination ..\..\MotoDiary.apk -Force; (Get-Item ..\..\MotoDiary.apk).LastWriteTime = Get-Date; cd ..
 ```
 
 ---

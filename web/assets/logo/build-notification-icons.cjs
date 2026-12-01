@@ -12,7 +12,7 @@ const sharp = require('sharp');
 const web = path.resolve(__dirname, '..', '..');
 const res = path.join(web, 'android', 'app', 'src', 'main', 'res');
 const photo = path.join(__dirname, process.argv[2] || 'bike-photo.webp');
-const NAME = 'ic_stat_speedtrack';
+const NAME = 'ic_stat_motodiary';
 // Android status-bar icon sizes: 24dp at each density.
 const SIZES = { mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 };
 

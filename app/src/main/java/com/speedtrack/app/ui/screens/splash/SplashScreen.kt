@@ -68,13 +68,13 @@ fun SplashScreen(onNavigateToDashboard: () -> Unit) {
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_bike_silhouette),
-                contentDescription = "SpeedTrack",
+                contentDescription = "Moto Diary",
                 modifier = Modifier.size(120.dp),
                 tint = Graphite,
             )
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "SpeedTrack",
+                text = "Moto Diary",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Graphite,

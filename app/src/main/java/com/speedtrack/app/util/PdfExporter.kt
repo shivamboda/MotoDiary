@@ -67,7 +67,7 @@ class PdfExporter(private val context: Context) {
         }
 
         // Title
-        canvas.drawText("SpeedTrack — Expense Report", 40f, yPos, titlePaint)
+        canvas.drawText("Moto Diary — Expense Report", 40f, yPos, titlePaint)
         yPos += 20f
         canvas.drawText("Generated on ${dateFormat.format(Date())}", 40f, yPos, subtlePaint)
         yPos += 8f
@@ -163,7 +163,7 @@ class PdfExporter(private val context: Context) {
 
         val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS)
             ?: context.filesDir
-        val file = File(dir, "SpeedTrack_Report_${System.currentTimeMillis()}.pdf")
+        val file = File(dir, "MotoDiary_Report_${System.currentTimeMillis()}.pdf")
         FileOutputStream(file).use { document.writeTo(it) }
         document.close()
 

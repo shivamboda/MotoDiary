@@ -14,8 +14,9 @@
 .cxx
 local.properties
 
-# ---- SpeedTrack ----
+# ---- Moto Diary ----
 # Local-only folders
+# backup of the original personal build (local only)
 /SpeedTrack-original/
 web/android/jdk/
 web/android/jdk21/

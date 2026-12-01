@@ -2,6 +2,8 @@
 
 A motorcycle logbook for Android: fuel and mileage, rides, service and accessory costs, a photo gallery, and maintenance reminders. Everything stays on the phone (no account, no ads), with a full backup/restore to move between phones.
 
+*Formerly called SpeedTrack. A few internal IDs (the Android app ID `com.speedtrack.app`, the on-device database name and the backup file ID) keep the old name on purpose, so existing installs update in place and old backups still restore.*
+
 ## Features
 - **Fuel log** with mileage worked out automatically, a mileage trend chart, and **receipt scanning** (offline OCR that crops to the receipt, handles sideways photos, and cross-checks amount = price × litres)
 - **PDF import** of e-receipts and fuel / card / bank statements from any station

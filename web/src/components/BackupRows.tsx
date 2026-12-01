@@ -24,7 +24,7 @@ export async function restoreWithConfirm(file: File, onProgress: (message: strin
     message: `Made ${made}.
 It contains ${summary}.
 
-This replaces everything currently in SpeedTrack on this phone.`,
+This replaces everything currently in Moto Diary on this phone.`,
     confirmLabel: 'Replace my data',
     destructive: true,
   });

@@ -1,11 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, AccessoryCategory } from '../db';
+import type { Accessory } from '../db';
+
+const NO_ITEMS: Accessory[] = [];
 import { CurrencyFormatter } from '../utils/currencyFormatter';
 import { SwipeableRow } from '../components/SwipeableRow';
 import { PageHeader } from '../components/PageHeader';
 import { Fab } from '../components/Fab';
 import { EmptyState } from '../components/EmptyState';
+import { toInputDate } from '../components/fields';
 import { useBackClose } from '../utils/backButton';
 import { notify, deleteWithUndo } from '../utils/feedback';
 import { Wrench, Shield, Armchair, Gauge, Zap, Luggage, Grid } from 'lucide-react';
@@ -21,12 +25,12 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function Accessories() {
-  const accessories = useLiveQuery(() => db.accessories.orderBy('date').reverse().toArray()) || [];
+  const accessories = useLiveQuery(() => db.accessories.orderBy('date').reverse().toArray()) ?? NO_ITEMS;
   
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(toInputDate(Date.now()));
   const [category, setCategory] = useState<AccessoryCategory>(AccessoryCategory.OTHER);
 
   // Calculate stats
@@ -47,7 +51,10 @@ export function Accessories() {
   }, [accessories]);
 
   const handleSave = async () => {
-    if (!name || !amount) return;
+    if (!name || !amount) {
+      notify('Add what it was and how much it cost to save this expense.', { title: 'Missing details', tone: 'error' });
+      return;
+    }
     
     await db.accessories.add({
       name,
@@ -64,7 +71,7 @@ export function Accessories() {
     setShowForm(false);
     setName('');
     setAmount('');
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(toInputDate(Date.now()));
     setCategory(AccessoryCategory.OTHER);
   };
 
@@ -151,7 +158,7 @@ export function Accessories() {
             </div>
             <div className="form-group">
               <label className="form-label">Date</label>
-              <input type="date" className="form-input" value={date} onChange={e => setDate(e.target.value)} max={new Date().toISOString().split('T')[0]} />
+              <input type="date" className="form-input" value={date} onChange={e => setDate(e.target.value)} max={toInputDate(Date.now())} />
             </div>
             <div className="form-group full">
               <label className="form-label">Category</label>

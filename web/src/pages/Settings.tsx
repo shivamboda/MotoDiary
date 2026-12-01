@@ -41,6 +41,11 @@ export function Settings({ themePref, setThemePref }: { themePref: ThemePref; se
     return Math.max(0, ...fuel.map(f => f.odometerReading || 0), ...ride.map(r => r.endKm || 0));
   }, []) ?? 0;
   const odometer = Math.max(currentOdo, bike?.startingOdometer ?? 0);
+  // Real average of the last 5 fill-ups (same as Dashboard and Fuel log); null until there are some.
+  const avgMileage = useLiveQuery(async () => {
+    const recent = (await db.fuelLogs.orderBy("date").toArray()).filter(l => l.efficiency).slice(-5);
+    return recent.length ? recent.reduce((a, l) => a + l.efficiency!, 0) / recent.length : null;
+  }, []) ?? null;
 
 
   const handleSaveBike = async ({ bike: values }: BikeFormValues) => {
@@ -143,8 +148,8 @@ export function Settings({ themePref, setThemePref }: { themePref: ThemePref; se
                 <div style={{ fontSize: '17px', fontWeight: 700, marginTop: '4px' }}>{bike.purchasePrice ? CurrencyFormatter.formatCompact(bike.purchasePrice) : '—'}</div>
               </div>
               <div>
-                <div className="summary-label">Mileage</div>
-                <div style={{ fontSize: '17px', fontWeight: 700, marginTop: '4px' }}>{bike.expectedMileage ? `${bike.expectedMileage} km/L` : '—'}</div>
+                <div className="summary-label">{avgMileage ? "Mileage" : "Expected"}</div>
+                <div style={{ fontSize: "17px", fontWeight: 700, marginTop: "4px" }}>{avgMileage ? `${avgMileage.toFixed(1)} km/L` : bike.expectedMileage ? `${bike.expectedMileage} km/L` : "—"}</div>
               </div>
             </div>
           </section>
@@ -272,7 +277,7 @@ export function Settings({ themePref, setThemePref }: { themePref: ThemePref; se
         {/* ---------------- About ---------------- */}
         <section style={{ textAlign: 'center', padding: '8px 16px 24px' }}>
           <img src="/logo.png" alt="" style={{ width: '64px', height: '64px', borderRadius: '16px', boxShadow: 'var(--shadow-md)' }} />
-          <div style={{ fontSize: '18px', fontWeight: 700, fontFamily: 'Outfit, sans-serif', marginTop: '12px', color: 'var(--text-primary)' }}>SpeedTrack</div>
+          <div style={{ fontSize: '18px', fontWeight: 700, fontFamily: 'Outfit, sans-serif', marginTop: '12px', color: 'var(--text-primary)' }}>Moto Diary</div>
           <div style={{ fontSize: '13px', color: 'var(--text-tertiary)', marginTop: '2px' }}>Version 2.0</div>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '320px', margin: '12px auto 0', lineHeight: 1.5 }}>
             Fuel, rides, service and costs for your motorcycle. No account, no ads. Everything stays on your phone.

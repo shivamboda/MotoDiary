@@ -77,7 +77,7 @@ export function Onboarding() {
             <img src="/welcome-bike.webp" alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.12) translateY(5%)' }} />
             <div style={{ position: 'absolute', left: '20px', top: '18px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <img src="/logo.png" alt="" style={{ width: '32px', height: '32px', borderRadius: '9px' }} />
-              <span style={{ color: '#FFFFFF', fontWeight: 700, fontFamily: 'Outfit, sans-serif', fontSize: '17px' }}>SpeedTrack</span>
+              <span style={{ color: '#FFFFFF', fontWeight: 700, fontFamily: 'Outfit, sans-serif', fontSize: '17px' }}>Moto Diary</span>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export function Onboarding() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {[
               { Icon: Fuel, tint: 'tint-gold', title: 'Fuel & mileage', text: 'Scan a receipt and your km/L is worked out for you' },
-              { Icon: BellRing, tint: 'tint-violet', title: 'Service reminders', text: 'Chain lube and other care, right on time' },
+              { Icon: BellRing, tint: 'tint-violet', title: 'Service reminders', text: 'Chain lube and key switch, right on time' },
               { Icon: Wallet, tint: 'tint-teal', title: 'Every rupee counted', text: 'Fuel, service and accessories in one place' },
             ].map(({ Icon, tint, title, text }) => (
               <div key={title} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
@@ -198,7 +198,7 @@ export function Onboarding() {
         {step === 3 && (
           <>
             <h1 className="setup-title">Riding details</h1>
-            <p className="setup-sub">These help SpeedTrack work out your mileage from day one.</p>
+            <p className="setup-sub">These help Moto Diary work out your mileage from day one.</p>
             <div className="setup-fields">
               <Field label="Current odometer" optional hint="The reading on your bike right now.">
                 <TextInput autoFocus type="number" inputMode="decimal" placeholder="e.g. 4,250" suffix="km" value={odometer} onChange={e => setOdometer(e.target.value)} onKeyDown={onEnter} />

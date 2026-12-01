@@ -6,7 +6,7 @@ export function Navigation() {
   const navItems = [
     { to: '/', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/accessories', label: 'Expenses', icon: Wrench },
-    { to: '/fuel', label: 'Fuel Log', icon: Fuel },
+    { to: '/fuel', label: 'Fuel log', icon: Fuel },
     { to: '/gallery', label: 'Gallery', icon: ImageIcon },
     { to: '/rides', label: 'Rides', icon: Bike },
     { to: '/settings', label: 'Settings', icon: Settings },
@@ -87,10 +87,10 @@ export function Navigation() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '0 12px', marginBottom: '32px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '52px', height: '52px', backgroundColor: 'transparent', overflow: 'hidden' }}>
-            <img src="/logo.png" alt="SpeedTrack Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <img src="/logo.png" alt="Moto Diary logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
           </div>
           <div>
-            <h1 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--graphite-dark)', letterSpacing: '-0.02em' }}>SpeedTrack</h1>
+            <h1 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--graphite-dark)', letterSpacing: '-0.02em' }}>Moto Diary</h1>
             <span style={{ fontSize: '12px', color: 'var(--gold-accent)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Bike Tracker</span>
           </div>
         </div>

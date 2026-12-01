@@ -11,6 +11,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Fab } from '../components/Fab';
 import { EmptyState } from '../components/EmptyState';
 import { LineChart } from '../components/LineChart';
+import { toInputDate } from '../components/fields';
 import { useBackClose } from '../utils/backButton';
 import { notify, askNumber, deleteWithUndo } from '../utils/feedback';
 import { checkAndNotifyChainLube } from '../utils/notifications';
@@ -29,7 +30,7 @@ export function FuelLog() {
   const [totalAmount, setTotalAmount] = useState('');
   const [odometer, setOdometer] = useState('');
   const [unitPrice, setUnitPrice] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(toInputDate(Date.now()));
   const [stationName, setStationName] = useState('');
   // Scanned values the user should double-check (cleared as soon as they edit that field).
   const [toCheck, setToCheck] = useState<string[]>([]);
@@ -45,7 +46,7 @@ export function FuelLog() {
     setTotalAmount('');
     setOdometer('');
     setUnitPrice('');
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(toInputDate(Date.now()));
   };
 
   const handleEdit = (log: typeof fuelLogs[0]) => {
@@ -99,7 +100,12 @@ export function FuelLog() {
       l = amt / uPrice;
     }
 
-    if (!l || !amt || !odo) return;
+    if (!amt || !odo || !l) {
+      const parts = [!amt && "total amount", !l && "litres (or price per litre)", !odo && "odometer reading"].filter(Boolean) as string[];
+      const missing = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+      notify(`Add the ${missing} to save this fill-up.`, { title: "Missing details", tone: "error" });
+      return;
+    }
     
     const efficiency = calculateEfficiency(odo, l);
     
@@ -217,7 +223,7 @@ export function FuelLog() {
         } else {
           fallbackPrice = await askNumber({
             title: 'Fuel price per litre',
-            message: `This statement doesn't show litres. Enter what fuel cost per litre (${CurrencyFormatter.symbol()}) so SpeedTrack can estimate them.`,
+            message: `This statement doesn't show litres. Enter what fuel cost per litre (${CurrencyFormatter.symbol()}) so Moto Diary can estimate them.`,
             placeholder: 'e.g. 102.92',
             confirmLabel: 'Import',
           });
@@ -293,7 +299,7 @@ export function FuelLog() {
     <div className="animate-in" style={{ maxWidth: '800px', margin: '0 auto' }}>
       <input type="file" accept="application/pdf" ref={pdfInputRef} style={{ display: 'none' }} onChange={handlePdfImport} />
       <PageHeader
-        title="Fuel Log"
+        title="Fuel log"
         subtitle={fuelLogs.length ? `${fuelLogs.length} fill-up${fuelLogs.length === 1 ? '' : 's'}` : undefined}
         actions={
           <button className="icon-btn" onClick={() => pdfInputRef.current?.click()} disabled={isImporting} aria-label="Import PDF" title="Import PDF statement or e-receipt">
@@ -353,7 +359,7 @@ export function FuelLog() {
             </div>
             <div className="form-group">
               <label className="form-label">Litres{toCheck.includes('volume') && <span className="check-tag">Check</span>}</label>
-              <input type="number" inputMode="decimal" className={checkClass('volume')} placeholder="e.g. 5.5" value={litres} onChange={e => { setLitres(e.target.value); checked('volume'); }} />
+              <input type="number" inputMode="decimal" className={checkClass('volume')} placeholder={parseFloat(totalAmount) > 0 && parseFloat(unitPrice) > 0 ? (parseFloat(totalAmount) / parseFloat(unitPrice)).toFixed(2) : "e.g. 5.5"} value={litres} onChange={e => { setLitres(e.target.value); checked('volume'); }} />
             </div>
             <div className="form-group">
               <label className="form-label">Price per litre ({CurrencyFormatter.symbol()}){toCheck.includes('unitPrice') && <span className="check-tag">Check</span>}</label>
@@ -370,7 +376,7 @@ export function FuelLog() {
                 className="form-input"
                 value={date}
                 onChange={e => setDate(e.target.value)}
-                max={new Date().toISOString().split('T')[0]}
+                max={toInputDate(Date.now())}
               />
             </div>
             <div className="form-group full">
@@ -390,7 +396,7 @@ export function FuelLog() {
         <EmptyState
           icon={Fuel}
           title="No fill-ups yet"
-          subtitle="Log your first fill-up, or scan the receipt and let SpeedTrack read it for you. Mileage is worked out automatically."
+          subtitle="Log your first fill-up, or scan the receipt and let Moto Diary read it for you. Mileage is worked out automatically."
           actionLabel="Add first fill-up"
           onAction={() => setShowForm(true)}
         />

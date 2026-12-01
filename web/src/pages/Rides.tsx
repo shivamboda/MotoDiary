@@ -1,21 +1,25 @@
 import { useState, useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db';
+import type { Ride } from '../db';
+
+const NO_RIDES: Ride[] = [];
 import { Bike, Pencil } from 'lucide-react';
 import { SwipeableRow } from '../components/SwipeableRow';
 import { PageHeader } from '../components/PageHeader';
 import { Fab } from '../components/Fab';
 import { EmptyState } from '../components/EmptyState';
+import { toInputDate } from '../components/fields';
 import { useBackClose } from '../utils/backButton';
 import { notify, deleteWithUndo } from '../utils/feedback';
 
 export function Rides() {
-  const rides = useLiveQuery(() => db.rides.orderBy('date').reverse().toArray()) || [];
+  const rides = useLiveQuery(() => db.rides.orderBy('date').reverse().toArray()) ?? NO_RIDES;
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [startKm, setStartKm] = useState('');
   const [endKm, setEndKm] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(toInputDate(Date.now()));
   const [notes, setNotes] = useState('');
 
   const totalDistance = useMemo(() => {
@@ -30,12 +34,25 @@ export function Rides() {
     setEditingId(null);
     setStartKm('');
     setEndKm('');
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(toInputDate(Date.now()));
     setNotes('');
   };
 
   // Android back button closes the form instead of leaving the page.
   useBackClose(showForm, () => resetForm());
+
+  // New ride starts from the latest known odometer reading (last ride, fill-up or setup).
+  const openNew = async () => {
+    resetForm();
+    setShowForm(true);
+    const [lastRide, lastFuel, bike] = await Promise.all([
+      db.rides.orderBy("date").last(),
+      db.fuelLogs.orderBy("date").last(),
+      db.bikes.toCollection().first(),
+    ]);
+    const latest = Math.max(lastRide?.endKm ?? 0, lastFuel?.odometerReading ?? 0, bike?.startingOdometer ?? 0);
+    if (latest > 0) setStartKm(prev => prev || String(latest));
+  };
 
   const handleEdit = (ride: typeof rides[0]) => {
     setEditingId(ride.id!);
@@ -49,7 +66,10 @@ export function Rides() {
   };
 
   const handleSave = async () => {
-    if (!startKm || !endKm) return;
+    if (!startKm || !endKm) {
+      notify('Add the start and end odometer readings to save this ride.', { title: 'Missing details', tone: 'error' });
+      return;
+    }
     const start = parseFloat(startKm);
     const end = parseFloat(endKm);
     if (end <= start) {
@@ -125,11 +145,11 @@ export function Rides() {
             </div>
             <div className="form-group full">
               <label className="form-label">Date</label>
-              <input type="date" className="form-input" value={date} onChange={e => setDate(e.target.value)} max={new Date().toISOString().split('T')[0]} />
+              <input type="date" className="form-input" value={date} onChange={e => setDate(e.target.value)} max={toInputDate(Date.now())} />
             </div>
             <div className="form-group full">
               <label className="form-label">Notes</label>
-              <input type="text" className="form-input" placeholder="Destination, route, who you rode with…" value={notes} onChange={e => setNotes(e.target.value)} />
+              <input type="text" className="form-input" placeholder="Where you went, who with" value={notes} onChange={e => setNotes(e.target.value)} />
             </div>
           </div>
           <div className="form-actions">
@@ -145,7 +165,7 @@ export function Rides() {
           title="No rides yet"
           subtitle="Log a trip with your start and end odometer readings to build up your riding history."
           actionLabel="Log first ride"
-          onAction={() => setShowForm(true)}
+          onAction={openNew}
         />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }} className="animate-in-delayed list-with-fab">
@@ -175,7 +195,7 @@ export function Rides() {
         </div>
       )}
 
-      {!showForm && <Fab label="Add ride" onClick={() => { resetForm(); setShowForm(true); }} />}
+      {!showForm && <Fab label="Add ride" onClick={openNew} />}
     </div>
   );
 }

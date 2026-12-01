@@ -1,4 +1,4 @@
-# SpeedTrack
+# Moto Diary
 
 A motorcycle logbook for Android: fuel and mileage, rides, service and accessory costs, a photo gallery, and maintenance reminders. Everything stays on the phone (no account, no ads), with a full backup/restore to move between phones.
 

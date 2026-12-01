@@ -17,7 +17,7 @@ const PREF_PREFIXES = ['st_', 'speedtrack_'];
 const KEY_LAST_BACKUP = 'st_last_backup';
 
 export interface BackupHeader {
-  app: 'SpeedTrack';
+  app: 'SpeedTrack'; // internal ID, kept so backups from before the Moto Diary rename still restore
   kind: 'backup';
   format: number;
   dbVersion: number;
@@ -50,7 +50,7 @@ export function getLastBackup(): Date | null {
 
 function backupFileName(d = new Date()) {
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `SpeedTrack-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return `MotoDiary-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
 /** Writes text in chunks to a cache file on Android, or collects it for a download on the web. */
@@ -133,10 +133,10 @@ export async function createBackup(onProgress: Progress = () => {}): Promise<{ f
     onProgress('Choose where to save the backup…', 1);
     try {
       await Share.share({
-        title: 'SpeedTrack backup',
-        text: 'SpeedTrack backup. Keep this file safe; use Settings → Restore to load it on any phone.',
+        title: 'Moto Diary backup',
+        text: 'Moto Diary backup. Keep this file safe; use Settings → Restore to load it on any phone.',
         files: [result.uri],
-        dialogTitle: 'Save your SpeedTrack backup',
+        dialogTitle: 'Save your Moto Diary backup',
       });
     } catch (err) {
       // The user closing the share sheet is not an error worth reporting.
@@ -185,9 +185,9 @@ export async function inspectBackup(file: Blob): Promise<BackupHeader> {
     if (!header) {
       try { header = JSON.parse(line); } catch { /* fallthrough */ }
       if (!header || header.app !== 'SpeedTrack' || header.kind !== 'backup') {
-        throw new Error("This file isn't a SpeedTrack backup.");
+        throw new Error("This file isn't a Moto Diary backup.");
       }
-      if (header.format > FORMAT) throw new Error('This backup was made by a newer version of SpeedTrack. Update the app first.');
+      if (header.format > FORMAT) throw new Error('This backup was made by a newer version of Moto Diary. Update the app first.');
       continue;
     }
     if (line.startsWith('{"end"')) { end = JSON.parse(line); continue; }

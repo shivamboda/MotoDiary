@@ -1,6 +1,8 @@
 // Generates every app icon / logo / splash file from one source in this folder.
 //
-//   node assets/logo/build-icons.cjs icon-art.webp       finished icon artwork (current app icon)
+//   node assets/logo/build-icons.cjs icon-diary.png      Moto Diary artwork (current app icon)
+//   node assets/logo/build-icons.cjs diary               SVG redraw of the Moto Diary icon
+//   node assets/logo/build-icons.cjs icon-art.webp       finished icon artwork
 //   node assets/logo/build-icons.cjs bike-photo.webp     a photo of a bike on a plain dark background
 //   node assets/logo/build-icons.cjs roadster            an SVG design (roadster | road | gauge | wheel)
 //   npx capacitor-assets generate --android              then regenerate Android res/
@@ -90,26 +92,32 @@ async function photoSource(file) {
   };
 }
 
-// ---------- finished artwork (icon-art.webp) ----------
-// A ready-made icon picture with its own frame: crop to the navy panel inside the frame, soften
-// its rounded corners into a matching navy backdrop, and use it full-bleed.
+// ---------- finished artwork (icon-*.png / icon-art.webp) ----------
+// A ready-made icon picture: crop to its tile, fill the tile's rounded corners with matching
+// colours (left/right), and use it full-bleed. The picture itself is not altered.
+const ART = {
+  // Moto Diary icon: tile inside a grey surround; navy on the left, charcoal on the right.
+  'icon-diary.png': { box: { left: 15, top: 13, width: 310, height: 314 }, left: '#0C2137', right: '#3B3B39', radius: 150, feather: 6 },
+  // Earlier artwork: navy panel inside a gold frame.
+  'icon-art.webp': { box: { left: 122, top: 118, width: 780, height: 780 }, left: '#1B2840', right: '#232F48', radius: 190, feather: 14 },
+};
 async function artSource(file) {
-  const PANEL = { left: 122, top: 118, width: 780, height: 780 }; // navy panel inside the gold frame
-  const panel = await sharp(file).extract(PANEL).resize(1024, 1024).png().toBuffer();
+  const cfg = ART[path.basename(file)];
+  const panel = await sharp(file).extract(cfg.box).resize(1024, 1024, { fit: 'fill', kernel: 'lanczos3' }).png().toBuffer();
   const backdrop = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2840"/><stop offset="1" stop-color="#232F48"/></linearGradient></defs>
-    <rect width="1024" height="1024" fill="url(#g)"/></svg>`);
-  // Rounded, feathered mask hides the frame showing in the panel's corners.
+    <rect width="512" height="1024" fill="${cfg.left}"/><rect x="512" width="512" height="1024" fill="${cfg.right}"/></svg>`);
+  // Rounded, feathered mask hides whatever shows in the tile's corners.
   const mask = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
-    <rect x="22" y="22" width="980" height="980" rx="190" fill="#fff"/></svg>`)).blur(14).png().toBuffer();
+    <rect x="8" y="8" width="1008" height="1008" rx="${cfg.radius}" fill="#fff"/></svg>`)).blur(cfg.feather).png().toBuffer();
   const mark = await sharp(panel).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
   const tile = await sharp(backdrop).composite([{ input: mark }]).png().toBuffer();
+  const rounded = await sharp(tile).composite([{ input: roundedMask(1024, 0.22), blend: 'dest-in' }]).png().toBuffer();
   return {
     square: size => sharp(tile).resize(size, size).png().toBuffer(),
-    // Visible part of an adaptive icon is the middle 72/108 = 67%; 70% fills it, with little trimmed by round masks.
-    foreground: () => compose(1024, 0.70, mark, null),
+    // Visible part of an adaptive icon is the middle 72/108 (~67%): the whole tile fills it.
+    foreground: () => compose(1024, 0.68, tile, null),
     background: () => toPng(backdrop, 1024),
-    splash: () => compose(2732, 0.45, mark, backdrop),
+    splash: () => compose(2732, 0.3, rounded, Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="${cfg.left}"/></svg>`)),
     label: path.basename(file),
   };
 }
@@ -121,6 +129,20 @@ function svgSource(name) {
   const square = svg.replace(/<rect([^>]*?)rx="\d+"/, '<rect$1');
   const bgOnly = svg.replace(/(<rect[^>]*\/>)[\s\S]*<\/svg>/, '$1</svg>').replace(/rx="\d+"/, '');
   const trimmedMark = async () => sharp(await toPng(Buffer.from(markOnly), 2048)).trim().png().toBuffer();
+  if (svg.includes('data-fullbleed')) {
+    // Whole-tile illustrations (background is part of the art, things run off the edges):
+    // the adaptive icon shows the full square in its visible middle 72/108 (~67%).
+    const tile = () => toPng(Buffer.from(svg), 1024);
+    const rounded = async () => sharp(await tile())
+      .composite([{ input: roundedMask(1024, 0.22), blend: 'dest-in' }]).png().toBuffer();
+    return {
+      square: size => toPng(Buffer.from(svg), size),
+      foreground: async () => compose(1024, 0.68, await tile(), null),
+      background: () => toPng(Buffer.from(bgOnly), 1024),
+      splash: async () => compose(2732, 0.3, await rounded(), Buffer.from(bgOnly)),
+      label: `${name}.svg`,
+    };
+  }
   return {
     square: size => toPng(Buffer.from(square), size),
     foreground: async () => compose(1024, 0.58, await trimmedMark(), null),
@@ -146,7 +168,7 @@ function svgSource(name) {
     if (fs.existsSync(icons)) fs.cpSync(icons, path.join(legacy, 'icons'), { recursive: true });
   }
 
-  const src = /^icon-art\./.test(arg) ? await artSource(path.join(__dirname, arg))
+  const src = ART[arg] ? await artSource(path.join(__dirname, arg))
     : isPhoto ? await photoSource(path.join(__dirname, arg)) : svgSource(arg);
 
   // Inputs for `npx capacitor-assets generate`.

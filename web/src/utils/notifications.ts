@@ -33,7 +33,7 @@ export async function initNotifications(): Promise<void> {
     // Create high-priority channel on Android
     await LocalNotifications.createChannel({
       id: CHANNEL_ID,
-      name: 'Service Reminders',
+      name: 'Bike reminders',
       description: 'Reminders for motorcycle service schedules',
       importance: 4,
       visibility: 1,
@@ -154,8 +154,8 @@ export async function scheduleMonthlyKeySwitch(): Promise<void> {
         notifications: [
           {
             id: NOTIFICATION_IDS.KEY_SWITCH,
-            title: '🔑 Switch Your Key',
-            body: 'Monthly reminder: switch to your other key to keep the immobilizer healthy. Regular key rotation prevents transponder issues.',
+            title: 'Switch your key',
+            body: 'Monthly reminder to start using your spare key, so both keys stay in working order.',
             channelId: CHANNEL_ID,
           largeIcon: 'ic_notification_large', // full-colour app icon inside the notification
             schedule: {
@@ -170,7 +170,6 @@ export async function scheduleMonthlyKeySwitch(): Promise<void> {
         ],
       });
       localStorage.setItem(STORAGE_KEY_KEY_SWITCH_V2, 'true');
-      console.log('Successfully scheduled monthly key switch reminder via on: { day: 1, hour: 9, minute: 0 }');
     }
   } catch (err) {
     console.error('Error scheduling monthly key switch reminder:', err);
@@ -194,8 +193,8 @@ export async function checkAndNotifyChainLube(newOdometerKm: number): Promise<nu
       notifications: [
         {
           id: NOTIFICATION_IDS.CHAIN_LUBE,
-          title: '🔗 Chain lube due',
-          body: `You've ridden ${intervalKm.toLocaleString()} km since the last chain lube (due at ${nextDueKm.toLocaleString()} km). A clean, lubed chain lasts longer and rides smoother.`,
+          title: 'Chain lube due',
+          body: `You've ridden ${intervalKm.toLocaleString()} km since the last chain lube (due at ${nextDueKm.toLocaleString()} km).`,
           channelId: CHANNEL_ID,
           largeIcon: 'ic_notification_large', // full-colour app icon inside the notification
           schedule: { at: new Date(Date.now() + 1000) },

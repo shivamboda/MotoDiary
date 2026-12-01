@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, PhotoAlbum } from '../db';
+import type { Photo } from '../db';
 import { Image as ImageIcon, X, Trash2, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Fab } from '../components/Fab';
@@ -63,10 +64,12 @@ function generateImageThumbnail(imageUri: string): Promise<string> {
   });
 }
 
+const NO_PHOTOS: Photo[] = []; // stable while loading, so effects don't re-run every render
+
 export function Gallery() {
   const allPhotos = useLiveQuery(() => db.photos.orderBy('dateTaken').reverse().toArray());
   const isLoading = allPhotos === undefined;
-  const photos = allPhotos || [];
+  const photos = allPhotos ?? NO_PHOTOS;
 
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
@@ -106,8 +109,8 @@ export function Gallery() {
               if (exifData && exifData.DateTimeOriginal) {
                 newDate = new Date(exifData.DateTimeOriginal).getTime();
               }
-            } catch (err) {
-              console.log('Migration: No EXIF date found for photo', p.id);
+            } catch {
+              // no EXIF date: keep the stored one
             }
             needsUpdate = true;
           }
@@ -148,8 +151,8 @@ export function Gallery() {
             if (exifData && exifData.DateTimeOriginal) {
               dateTaken = new Date(exifData.DateTimeOriginal).getTime();
             }
-          } catch (err) {
-            console.log('No EXIF date found', err);
+          } catch {
+            // no EXIF date: fall back to the file date
           }
           thumbnailUri = await generateImageThumbnail(base64);
         } else {
@@ -409,7 +412,7 @@ export function Gallery() {
         <EmptyState
           icon={ImageIcon}
           title="No photos yet"
-          subtitle="Keep your favourite ride shots, mods and before-and-afters in one place. Photos stay on your phone and are included in backups."
+          subtitle="Keep your favourite ride shots, accessories and before-and-afters in one place. Photos stay on your phone and are included in backups."
           actionLabel="Add photos"
           onAction={() => fileInputRef.current?.click()}
         />

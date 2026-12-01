@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" data-fullbleed="true">
+  <!-- Moto Diary: a rider's logbook (clipboard with ruled pages and a bookmark) with a retro
+       motorcycle seen head-on, a map pin for rides and a rupee/wrench badge for costs.
+       Flat retro style, dark outlines. No brands or logos. -->
+  <rect width="1024" height="1024" fill="#12304D"/>
+  <!-- right half: charcoal, split by a soft S-curve -->
+  <path d="M560 0 C 470 300, 640 600, 520 1024 L 1024 1024 L 1024 0 Z" fill="#33343A"/>
+
+  <g stroke="#15171C" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ===== logbook clipboard ===== -->
+    <rect x="150" y="240" width="560" height="640" rx="44" fill="#1F6470"/>
+    <rect x="192" y="300" width="476" height="540" rx="18" fill="#F3E8D0"/>
+    <!-- ruled lines: gold entries and dark entries -->
+    <g stroke-width="16">
+      <path d="M240 380 H 470" stroke="#E9A825"/>
+      <path d="M240 430 H 420" stroke="#2A2C33"/>
+      <path d="M240 480 H 470" stroke="#E9A825"/>
+      <path d="M240 530 H 400" stroke="#2A2C33"/>
+      <path d="M240 580 H 470" stroke="#E9A825"/>
+      <path d="M240 630 H 430" stroke="#2A2C33"/>
+      <path d="M240 680 H 470" stroke="#E9A825"/>
+      <path d="M240 730 H 410" stroke="#2A2C33"/>
+      <path d="M240 780 H 460" stroke="#E9A825"/>
+    </g>
+    <!-- red bookmark -->
+    <path d="M584 286 L 640 286 L 640 410 L 612 386 L 584 410 Z" fill="#D9453B"/>
+    <!-- clip -->
+    <path d="M330 262 C 330 236, 350 222, 376 222 L 484 222 C 510 222, 530 236, 530 262 L 530 316 L 330 316 Z" fill="#F3E8D0"/>
+    <circle cx="430" cy="198" r="26" fill="none" stroke-width="14"/>
+
+    <!-- ===== map pin (rides) ===== -->
+    <path d="M300 760 C 238 680, 222 650, 222 612 C 222 568, 258 534, 300 534 C 342 534, 378 568, 378 612 C 378 650, 362 680, 300 760 Z" fill="#2BA3B5"/>
+    <circle cx="300" cy="610" r="28" fill="#F08A24"/>
+
+    <!-- ===== motorcycle, head-on ===== -->
+    <!-- front tyre -->
+    <rect x="640" y="770" width="132" height="320" rx="66" fill="#1C1D22"/>
+    <path d="M664 820 H 748 M664 870 H 748 M664 920 H 748 M664 970 H 748" stroke="#4A4C55" stroke-width="10"/>
+    <!-- fork legs with gaiters -->
+    <rect x="604" y="560" width="58" height="300" rx="18" fill="#F3E8D0"/>
+    <rect x="750" y="560" width="58" height="300" rx="18" fill="#F3E8D0"/>
+    <path d="M604 650 H 662 M604 690 H 662 M604 730 H 662 M750 650 H 808 M750 690 H 808 M750 730 H 808" stroke-width="10"/>
+    <!-- front mudguard -->
+    <path d="M612 800 C 612 744, 652 716, 706 716 C 760 716, 800 744, 800 800 L 776 800 C 776 760, 746 742, 706 742 C 666 742, 636 760, 636 800 Z" fill="#F3E8D0"/>
+    <!-- headlight bracket + top clamp -->
+    <rect x="590" y="566" width="232" height="50" rx="20" fill="#F3E8D0"/>
+    <!-- fuel tank, seen head-on behind the bars -->
+    <path d="M584 560 C 570 450, 590 352, 650 330 L 762 330 C 822 352, 842 450, 828 560 Z" fill="#F3E8D0"/>
+    <path d="M680 336 L 680 396 M732 336 L 732 396" stroke="#E9A825" stroke-width="16"/>
+    <!-- handlebar -->
+    <path d="M430 360 C 520 380, 600 420, 706 420 C 812 420, 892 380, 982 360" fill="none" stroke-width="36"/>
+    <path d="M430 360 C 520 380, 600 420, 706 420 C 812 420, 892 380, 982 360" fill="none" stroke="#F3E8D0" stroke-width="12"/>
+    <!-- grips -->
+    <rect x="416" y="334" width="76" height="46" rx="20" fill="#2A2C33" transform="rotate(10 454 357)"/>
+    <rect x="920" y="334" width="76" height="46" rx="20" fill="#2A2C33" transform="rotate(-10 958 357)"/>
+    <!-- mirrors -->
+    <path d="M520 380 L 494 266 M892 380 L 918 266" fill="none" stroke-width="12"/>
+    <circle cx="490" cy="244" r="34" fill="#F3E8D0"/>
+    <circle cx="922" cy="244" r="34" fill="#F3E8D0"/>
+    <!-- round headlight -->
+    <circle cx="706" cy="520" r="112" fill="#F3E8D0"/>
+    <circle cx="706" cy="520" r="74" fill="#FFF7E3"/>
+    <path d="M660 506 C 672 472, 704 458, 734 464" fill="none" stroke="#E9A825" stroke-width="12"/>
+    <circle cx="706" cy="520" r="74" fill="none" stroke-width="10"/>
+
+    <!-- ===== cost badge: rupee + wrench ===== -->
+    <circle cx="862" cy="808" r="76" fill="#F08A24"/>
+    <g fill="none" stroke="#15171C" stroke-width="14">
+      <path d="M832 772 H 892 M832 796 H 892 M840 772 C 884 772, 884 820, 840 820 L 884 858"/>
+    </g>
+  </g>
+</svg>

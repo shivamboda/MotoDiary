@@ -94,17 +94,17 @@ export function Dashboard() {
 
       {/* Quick Stats Grid */}
       <div className="animate-in-delayed" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-        <GoldBorderCard title="Total Spent" value={CurrencyFormatter.formatNumber(totalSpent)} prefix={CurrencyFormatter.symbol()} />
-        <GoldBorderCard title="Avg Efficiency" value={avgEffValue} unit="km/L" />
+        <GoldBorderCard title="Total spent" value={CurrencyFormatter.formatNumber(totalSpent)} prefix={CurrencyFormatter.symbol()} />
+        <GoldBorderCard title="Avg mileage" value={avgEffValue} unit="km/L" />
       </div>
 
       <div className="animate-in-delayed" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px' }}>
         {/* Spending Chart */}
         <div className="card" style={{ padding: '0' }}>
           <div style={{ padding: '24px' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '24px', color: 'var(--text-primary)' }}>Spending Breakdown</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '24px', color: 'var(--text-primary)' }}>Spending breakdown</h2>
             {chartSegments.length > 0 ? (
-              <DonutChart segments={chartSegments} totalLabel="Total Spent" />
+              <DonutChart segments={chartSegments} totalLabel="Total spent" />
             ) : (
               <div style={{ textAlign: 'center', color: 'var(--text-tertiary)', padding: '40px 0', fontSize: '14px' }}>No data yet</div>
             )}

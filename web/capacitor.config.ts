@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.speedtrack.app',
+  appId: 'com.shivamboda.motodiary',
   appName: 'Moto Diary',
   webDir: 'dist',
   plugins: {

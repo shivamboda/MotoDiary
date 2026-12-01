@@ -247,8 +247,8 @@ async function createWorker() {
   const hasSimd = await simd().catch(() => false);
   return Tesseract.createWorker('eng', Tesseract.OEM.LSTM_ONLY, {
     workerPath: `${base}worker.min.js`,
-    // Very old WebViews without SIMD fall back to the library's online copy of the engine.
-    corePath: hasSimd ? `${base}tesseract-core-simd-lstm.js` : undefined,
+    // Both engine builds ship with the app (never downloaded): SIMD where supported, plain otherwise.
+    corePath: `${base}${hasSimd ? 'tesseract-core-simd-lstm.js' : 'tesseract-core-lstm.js'}`,
     langPath: base.replace(/\/$/, ''),
     cacheMethod: 'none', // the model is already local; skip copying it into IndexedDB
     gzip: false, // model ships uncompressed (Android un-gzips .gz assets at build time)

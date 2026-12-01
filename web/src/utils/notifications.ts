@@ -158,6 +158,7 @@ export async function scheduleMonthlyKeySwitch(): Promise<void> {
             body: 'Monthly reminder to start using your spare key, so both keys stay in working order.',
             channelId: CHANNEL_ID,
           largeIcon: 'ic_notification_large', // full-colour app icon inside the notification
+          isExactNotification: false, // no exact-alarm permission (Play policy); a few minutes' leeway is fine
             schedule: {
               on: {
                 day: 1,
@@ -197,6 +198,7 @@ export async function checkAndNotifyChainLube(newOdometerKm: number): Promise<nu
           body: `You've ridden ${intervalKm.toLocaleString()} km since the last chain lube (due at ${nextDueKm.toLocaleString()} km).`,
           channelId: CHANNEL_ID,
           largeIcon: 'ic_notification_large', // full-colour app icon inside the notification
+          isExactNotification: false, // no exact-alarm permission (Play policy); a few minutes' leeway is fine
           schedule: { at: new Date(Date.now() + 1000) },
         },
       ],

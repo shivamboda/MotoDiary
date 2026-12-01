@@ -16,6 +16,9 @@ const files = [
   // engine: SIMD + LSTM-only build (fastest; supported by Android WebView since 2021)
   ['tesseract.js-core/tesseract-core-simd-lstm.js', 'tesseract-core-simd-lstm.js'],
   ['tesseract.js-core/tesseract-core-simd-lstm.wasm', 'tesseract-core-simd-lstm.wasm'],
+  // plain (non-SIMD) build for old WebViews, so the scanner never downloads anything
+  ['tesseract.js-core/tesseract-core-lstm.js', 'tesseract-core-lstm.js'],
+  ['tesseract.js-core/tesseract-core-lstm.wasm', 'tesseract-core-lstm.wasm'],
   // compact, accurate English model ("best_int"), the same one the library downloads by default.
   // Stored UNCOMPRESSED: Android's build tool silently un-gzips *.gz assets and drops the
   // extension, so a .gz file would be missing on the phone. (The APK is zipped anyway.)

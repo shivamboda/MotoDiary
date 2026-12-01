@@ -7,7 +7,9 @@
 
 ## Naming
 - The app was renamed from SpeedTrack to **Moto Diary**. Use "Moto Diary" in anything users see.
-- These internal IDs intentionally still say `speedtrack`; do **not** rename them: the Android app ID `com.speedtrack.app` (changing it makes a separate app that can't update the installed one), the IndexedDB name `SpeedTrackDB` (holds users' data), the `speedtrack_*` / `st_*` localStorage keys, and the backup file ID `"app":"SpeedTrack"` (old backups must still restore).
+- The Android app ID is **`com.shivamboda.motodiary`** (set in `web/android/app/build.gradle` and `web/capacitor.config.ts`). It is permanent on Google Play: **never change it**. (`com.speedtrack.app` was taken on Play; only the v2.0 GitHub APK used it.) The Java/Gradle `namespace` stays `com.speedtrack.app`; that is code identity, not install identity.
+- These internal IDs intentionally still say `speedtrack`; do **not** rename them: the IndexedDB name `SpeedTrackDB` (holds users' data), the `speedtrack_*` / `st_*` localStorage keys, and the backup file ID `"app":"SpeedTrack"` (old backups must still restore).
+- Play policy: don't re-add `SCHEDULE_EXACT_ALARM`, `READ_EXTERNAL_STORAGE` or `READ_MEDIA_IMAGES` (the manifest removes them with `tools:node="remove"`). Every Play upload needs a higher `versionCode`.
 
 ## Building the APK
 Always refer to [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).

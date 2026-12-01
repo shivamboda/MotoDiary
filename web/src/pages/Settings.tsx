@@ -278,7 +278,7 @@ export function Settings({ themePref, setThemePref }: { themePref: ThemePref; se
         <section style={{ textAlign: 'center', padding: '8px 16px 24px' }}>
           <img src="/logo.png" alt="" style={{ width: '64px', height: '64px', borderRadius: '16px', boxShadow: 'var(--shadow-md)' }} />
           <div style={{ fontSize: '18px', fontWeight: 700, fontFamily: 'Outfit, sans-serif', marginTop: '12px', color: 'var(--text-primary)' }}>Moto Diary</div>
-          <div style={{ fontSize: '13px', color: 'var(--text-tertiary)', marginTop: '2px' }}>Version 2.0</div>
+          <div style={{ fontSize: '13px', color: 'var(--text-tertiary)', marginTop: '2px' }}>Version 2.1</div>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '320px', margin: '12px auto 0', lineHeight: 1.5 }}>
             Fuel, rides, service and costs for your motorcycle. No account, no ads. Everything stays on your phone.
           </p>
